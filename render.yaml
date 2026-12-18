@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: wrf-gimet-2km-icon
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: WRF_GIMET_ROOT
+        value: .
