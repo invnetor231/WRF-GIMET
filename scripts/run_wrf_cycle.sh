@@ -34,4 +34,29 @@ python "$REPO_DIR/scripts/process_wrf.py" \
   --sounding-stride "$SOUNDING_STRIDE" \
   --clean
 python "$REPO_DIR/scripts/validate_package.py"
-echo "Ciclo processado. Publique manifest.json, maps/latest/ e soundings/latest/ no destino do Render."
+# Publicação automática no GitHub: o Render detecta o novo commit e faz redeploy.
+# Configure GH_TOKEN (PAT com Contents: Read and write) na máquina de cálculo.
+if [[ "${PUBLISH_TO_GITHUB:-1}" == "1" ]]; then
+  command -v git >/dev/null || { echo "ERRO: git não está instalado; não foi possível publicar." >&2; exit 5; }
+  [[ -n "${GH_TOKEN:-}" ]] || { echo "ERRO: defina GH_TOKEN com permissão Contents: Read and write no GitHub." >&2; exit 5; }
+  cd "$REPO_DIR"
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "ERRO: $REPO_DIR não é um clone Git." >&2; exit 5; }
+  BRANCH="${GITHUB_BRANCH:-main}"
+  git config user.name "WRF GIMET Bot"
+  git config user.email "wrf-gimet-bot@users.noreply.github.com"
+  # Adiciona explicitamente os produtos ignorados pelo .gitignore.
+  git add manifest.json
+  git add -f maps/latest/*.png soundings/latest/*.npz
+  if git diff --cached --quiet; then
+    echo "Nenhuma alteração nos produtos; nada para publicar."
+  else
+    git commit -m "Publish WRF GIMET forecast $(date -u +%Y%m%dT%H%MZ)"
+    # Token somente no header HTTP da operação; não altera a URL remota salva.
+    BASIC_TOKEN="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+    git -c http.extraheader="AUTHORIZATION: basic $BASIC_TOKEN" push origin "HEAD:$BRANCH"
+    unset BASIC_TOKEN
+    echo "Rodada publicada em $BRANCH. O Render fará redeploy ao detectar o commit."
+  fi
+else
+  echo "Ciclo processado, mas publicação GitHub desativada (PUBLISH_TO_GITHUB=0)."
+fi
