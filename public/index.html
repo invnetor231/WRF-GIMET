@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111d" />
+  <meta name="description" content="WRF GIMET 2KM • ICON — previsão numérica, radar simulado e sondagem Skew-T." />
+  <title>WRF GIMET 2KM • ICON</title>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brandmark">G</div>
+    <div class="brand">
+      <div class="eyebrow">CLOUDGOD · MODELO NUMÉRICO</div>
+      <h1>WRF GIMET <span>2KM</span> <b>• ICON</b></h1>
+    </div>
+    <div class="topmeta"><span class="status-dot" id="status-dot"></span><span id="run-status">AGUARDANDO RODADA</span></div>
+  </header>
+
+  <main>
+    <section class="overview">
+      <div><span class="eyebrow">PREVISÃO NUMÉRICA</span><h2>Atmosfera em alta resolução</h2><p id="run-info">Nenhuma rodada WRF foi publicada ainda.</p></div>
+      <div class="overview-stat"><strong id="forecast-span">0–48H</strong><span>HORIZONTE CONFIGURADO</span></div>
+      <div class="overview-stat"><strong id="product-count">0</strong><span>PRODUTOS DISPONÍVEIS</span></div>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-panel">
+        <div class="panel-heading"><div><span class="eyebrow">CAMADAS</span><h2>Produtos</h2></div><span class="count" id="layers-count">0</span></div>
+        <label class="field-label" for="group-filter">Categoria</label>
+        <select id="group-filter" class="select"><option value="all">Todas as categorias</option></select>
+        <label class="field-label" for="product-select">Produto meteorológico</label>
+        <select id="product-select" class="select" disabled><option>Sem produtos publicados</option></select>
+        <div class="product-description" id="product-description">Os produtos serão liberados após a publicação de uma rodada processada.</div>
+        <div class="divider"></div>
+        <div class="field-row"><label class="field-label" for="hour-range">Tempo de previsão</label><strong id="hour-label">F+00h</strong></div>
+        <input id="hour-range" type="range" min="0" max="48" value="0" step="1" disabled />
+        <div class="range-labels"><span>INÍCIO</span><span>48 HORAS</span></div>
+        <div class="time-box"><span>VALIDADE</span><strong id="valid-time">—</strong></div>
+        <div class="legend" id="legend"><span class="legend-title">LEGENDA</span><span>Aguardando dados</span></div>
+        <button class="secondary-button" id="refresh-button">ATUALIZAR MANIFESTO</button>
+        <p class="small-note">Os mapas exibidos são derivados dos arquivos reais <code>wrfout</code>. Este portal não cria campos meteorológicos sintéticos.</p>
+      </aside>
+
+      <section class="map-panel">
+        <div class="map-heading"><div><span class="eyebrow">VISUALIZAÇÃO GEOGRÁFICA</span><h2 id="map-title">Mapa de previsão</h2></div><div class="map-badges"><span>WRF-ARW</span><span id="resolution-label">ALVO 2 KM</span></div></div>
+        <div id="map"><div class="map-empty" id="map-empty"><div class="empty-icon">◈</div><h3>Rodada ainda não publicada</h3><p>Depois de processar arquivos WRF reais, os mapas aparecerão aqui automaticamente.</p></div></div>
+        <div class="map-footer"><span id="map-coords">Clique no mapa para solicitar uma sondagem Skew-T.</span><span id="map-layer-status">SEM CAMADA</span></div>
+      </section>
+    </section>
+
+    <section class="sounding-panel" id="sounding-panel" aria-live="polite">
+      <div class="sounding-head"><div><span class="eyebrow">SONDAGEM VERTICAL</span><h2>Skew-T Log-P <span>· BRUTO</span></h2><p id="sounding-caption">Clique em um ponto do mapa para gerar o perfil vertical do WRF no horário selecionado.</p></div><button id="close-sounding" class="icon-button" aria-label="Fechar sondagem">×</button></div>
+      <div class="sounding-content"><div id="skewt-wrap"><div class="sounding-placeholder">Aguardando seleção de coordenada…</div></div><div class="sounding-data"><div class="data-title">PERFIL VERTICAL</div><div id="sounding-table"><p class="small-note">Pressão, temperatura, ponto de orvalho, altura e vento serão apresentados após a consulta.</p></div></div></div>
+    </section>
+
+    <section class="notes-panel"><div><span class="eyebrow">NOTAS TÉCNICAS</span><h2>Sobre esta rodada</h2></div><div id="quality-notes"><p>2 km representa o espaçamento da grade WRF configurada pelo operador. A resolução do ICON de entrada é independente da resolução do WRF.</p></div></section>
+  </main>
+  <footer><span>WRF GIMET 2KM • ICON</span><span>Portal de visualização e pós-processamento · CLOUDGOD</span></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>
