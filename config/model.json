@@ -1,0 +1,12 @@
+{
+  "name": "WRF GIMET 2KM • ICON",
+  "short_name": "WRF GIMET 2KM",
+  "model": "WRF-ARW",
+  "initial_conditions": "ICON (arquivo GRIB fornecido pelo operador)",
+  "horizontal_resolution_m": 2000,
+  "forecast_hours": 48,
+  "expected_output_interval_minutes": 60,
+  "domain": "Configurado pelo operador no namelist.input; não há domínio nacional presumido",
+  "grid_spacing_claim": "2 km é a resolução configurada do domínio WRF, não a resolução do ICON global",
+  "disclaimer": "Este repositório contém o portal, pós-processamento e publicação. O executável WRF/real.exe, os arquivos de análise e contorno ICON e a máquina de cálculo precisam ser fornecidos separadamente."
+}
